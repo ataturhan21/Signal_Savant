@@ -2,7 +2,7 @@
 name = "signal-savant"
 version = "0.1"
 description = "A Python Telegram bot that fetches OHLCV data through CCXT, computes a volume/price ratio (VPR) and replies with a candlestick chart."
-authors = ["invictus21 <ataturhan21@gmail.com>"]
+authors = ["invictus21 <78141172+ataturhan21@users.noreply.github.com>"]
 readme = "README.md"
 packages = [{include = "signal_savant"}]
 
