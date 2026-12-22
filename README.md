@@ -1,10 +1,22 @@
 # Signal Savant
 
+**Live demo:** <https://ataturhan21.github.io/Signal_Savant/> (a recorded run on made-up prices)
+
 A Python Telegram bot that retrieves OHLCV data through CCXT, calculates a volume/price ratio (VPR), and returns a candlestick chart with the indicator.
 
 The active entry point is [`run.py`](run.py). The file `signal_savant/app.py` is empty; there is no implemented Streamlit interface.
 
-## Local setup
+See [what is proven, and what is not](docs/what-is-proven.md). The signals are not shown to predict prices.
+
+## Start with 1 command
+
+```bash
+./start.sh
+```
+
+It calculates the signal and saves the chart as `output/chart.png`, on made-up prices, without a Telegram token or an exchange. It needs [uv](https://docs.astral.sh/uv/getting-started/installation/) and an internet connection for the packages. On Windows, run it in Git Bash or WSL.
+
+## Run the Telegram bot
 
 The original environment uses Python 3.9 and Poetry 1.4.0. Dependency versions are recorded in [`pyproject.toml`](pyproject.toml) and `poetry.lock`.
 
