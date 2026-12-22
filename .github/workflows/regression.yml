@@ -1,9 +1,9 @@
 name: Offline regression checks
 on:
   push:
-    paths: ['*.py', 'tests/**', '.github/workflows/regression.yml']
+    paths: ['*.py', 'tests/**', 'start.sh', '.github/workflows/regression.yml']
   pull_request:
-    paths: ['*.py', 'tests/**', '.github/workflows/regression.yml']
+    paths: ['*.py', 'tests/**', 'start.sh', '.github/workflows/regression.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -22,3 +22,14 @@ jobs:
         run: python -m compileall -q run.py config.py utils.py signal_savant tests
       - run: python -m pip install 'numpy>=1.26.2,<2' 'pandas>=2.1.4,<3' 'addict>=2.4.0,<3'
       - run: python -m unittest discover -s tests -v
+
+  start:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - run: pipx install uv
+      - name: 1-command start
+        run: ./start.sh
