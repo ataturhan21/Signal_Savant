@@ -2,7 +2,7 @@
 
 **Live demo:** <https://ataturhan21.github.io/Signal_Savant/> (a recorded run on made-up prices)
 
-A Python Telegram bot that retrieves OHLCV data through CCXT, calculates a volume/price ratio (VPR), and returns a candlestick chart with the indicator.
+A Python Telegram bot written to retrieve OHLCV data through CCXT, calculate a volume/price ratio (VPR) and return a candlestick chart with the indicator. The ratio and the chart are tested on made-up prices; a run with Telegram and an exchange is not recorded yet.
 
 The active entry point is [`run.py`](run.py). The file `signal_savant/app.py` is empty; there is no implemented Streamlit interface.
 
